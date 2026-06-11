@@ -1,0 +1,210 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #202138;
+      --accent: #3586E8;
+      --accent-glow: rgba(53,134,232,0.55);
+      --accent-dim: rgba(53,134,232,0.13);
+      --accent-border: rgba(53,134,232,0.28);
+      --btn-bg: #1e2547;
+      --text: #FCFCFC;
+      --text-muted: rgba(252,252,252,0.6);
+      --shadow: 0px 8px 24px #000000;
+      --radius: 0.7em;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(53,134,232,0.2) 0%, transparent 70%);
+      top: -160px; right: -160px;
+    }
+    body::after {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(53,134,232,0.12) 0%, transparent 70%);
+      bottom: -120px; left: -120px;
+    }
+
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100dvh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 52px 20px 64px;
+    }
+
+    .card {
+      width: 100%; max-width: 460px;
+      display: flex; flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── AVATAR ─────────────────────────────────── */
+    .avatar-wrap {
+      position: relative;
+      width: 116px; height: 116px;
+      margin-bottom: 24px;
+    }
+    .avatar-ring {
+      position: absolute; inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) 0deg 110deg, transparent 110deg 220deg, var(--accent) 220deg 360deg);
+      animation: spin 7s linear infinite;
+      opacity: 0.75;
+    }
+    .avatar-bg {
+      position: absolute; inset: 2px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar {
+      position: absolute; inset: 5px;
+      border-radius: 50%;
+      object-fit: cover; object-position: top center;
+      box-shadow: var(--shadow);
+      width: calc(100% - 10px);
+      height: calc(100% - 10px);
+    }
+
+    /* ── NAME ────────────────────────────────────── */
+    .name {
+      font-size: clamp(1.2rem, 5vw, 1.5rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.3px;
+      margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    /* ── BIO ─────────────────────────────────────── */
+    .bio {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 16px 22px;
+      text-align: center;
+      font-size: 0.87rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+      width: 100%;
+    }
+    .bio strong { color: var(--text); font-weight: 600; }
+
+    /* ── LINKS GRID ──────────────────────────────── */
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      width: 100%;
+    }
+
+    /* ── BOTÓN — estructura uiverse ──────────────── */
+    .link-btn {
+      /* layout */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0.9em 1.4em;
+      /* base visual */
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--btn-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      cursor: pointer;
+      /* stacking context for pseudo children */
+      position: relative;
+      overflow: hidden;
+    }
+    .link-btn:active { transform: scale(0.97); }
+
+    /* ripple circle — .transition */
+    .link-btn .transition {
+      transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+      transition-duration: 500ms;
+      background-color: var(--accent-glow);
+      border-radius: 9999px;
+      width: 0; height: 0;
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .link-btn:hover .transition {
+      width: 16em;
+      height: 16em;
+    }
+
+    /* bottom gradient overlay — .gradient */
+    .link-btn .gradient {
+      position: absolute;
+      width: 100%; height: 100%;
+      left: 0; top: 0;
+      border-radius: var(--radius);
+      margin-top: -0.25em;
+      background-image: linear-gradient(
+        rgba(0,0,0,0),
+        rgba(0,0,0,0),
+        rgba(0,0,0,0.28)
+      );
+      pointer-events: none;
+    }
+
+    /* label + icon sit above layers */
+    .link-btn .label {
+      position: relative;
+      top: -1px;
+      z-index: 1;
+    }
+    .link-btn .icon {
+      position: relative;
+      z-index: 1;
+      width: 30px; height: 30px;
+      border-radius: 7px;
+      background: rgba(0,0,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    .link-btn:hover .icon { background: rgba(0,0,0,0.18); }
+    .link-btn .icon svg { width: 16px; height: 16px; fill: var(--text); }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      margin-top: 40px;
+      font-size: 0.7rem;
+      color: rgba(252,252,252,0.25);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    @media (min-width: 560px) {
+      .links { grid-template-columns: 1fr 1fr 1fr; }
+      .avatar-wrap { width: 130px; height: 130px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-ring { animation: none; }
+      .link-btn .transition { transition: none; }
+    }
